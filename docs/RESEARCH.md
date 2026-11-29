@@ -29,3 +29,7 @@ Review standard errata and current advisories before pinning implementations. Co
 5. Mining: research quantum search advantages independently; no changes to RandomX, Scrypt or any issuance schedule.
 
 Never use real private keys or funds in prototype testing.
+
+## Dedicated quantum mining research — RandomX-Q
+
+Implementation experiments and mining benchmarks belong on the [RandomX-Q research branch](https://github.com/Xnuva-Blockchain-Project/Xnuva-RandomX-Engine/tree/research/randomx-q). See the [research charter and qualification gates](https://github.com/Xnuva-Blockchain-Project/Xnuva-RandomX-Engine/blob/research/randomx-q/docs/RANDOMX-Q-RESEARCH.md). QuantumShield retains theoretical threat analysis, quantum resource estimates and security assessment. RandomX-Q is a project working name, not an upstream release or proven quantum-resistant PoW. Existing RandomX/Scrypt code, pinned dependencies, monetary policy and live networks are unaffected. No algorithm or activation is authorised. Assess quantum and classical costs with explicit assumptions and independent review; commodity CPU accessibility and inexpensive deterministic verification are central objectives.
