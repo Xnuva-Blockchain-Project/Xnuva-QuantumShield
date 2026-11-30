@@ -1,4 +1,4 @@
-# Transition Release 3 — QuantumShield adoption objective
+# Starship — Transition Release 3 QuantumShield adoption objective
 
 Decision recorded 30 November 2026. Aurzola Transition Release 3 is the target for qualified QuantumShield integration. Apply the same planning objective across Denzuve, Sestovi, Duprezo, Asveru and Numoneta, subject to each chain's release schedule, compatibility and, for Numoneta, revival qualification. This is a development target, not an activation authorisation or a promise of quantum immunity.
 
@@ -25,3 +25,5 @@ Aurzola qualification is necessary for reuse, not sufficient for the other coins
 Legacy outputs remain vulnerable to a sufficiently capable quantum adversary until safely migrated; installing the module alone does not protect them. RandomX-Q remains a separate research workstream. The current dual-PQ experiment is not a selected production policy.
 
 See [chain integration requirements](CHAIN-INTEGRATION-REQUIREMENTS.md) and [qualification roadmap](QUALIFICATION.md).
+
+See [Starship wallet migration design intake](STARSHIP-WALLET-MIGRATION.md). The codename does not imply release or activation readiness.
