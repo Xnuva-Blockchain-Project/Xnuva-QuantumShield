@@ -8,6 +8,12 @@ Decision recorded 30 November 2026. Aurzola Transition Release 3 is the target f
 - TR2: continue its established scope and prepare a stable, qualified integration baseline; no premature consensus changes.
 - TR3: target independently qualified cryptographic agility, new transaction authorisation policies and wallet migration support. Branch from the qualified TR2 baseline when available.
 
+## Aurzola as the reference implementation
+
+Aurzola is the spearhead for the shared modernisation programme. Complete and qualify its TR3 QuantumShield integration first, before adopting that integration as the reference foundation for Denzuve, Sestovi, Duprezo, Asveru and Numoneta. Extract and version reusable components, adapter contracts, test vectors, build instructions, migration procedures and qualification evidence from the proven Aurzola baseline. Preserve each coin's independent genesis, history, balances, monetary rules and consensus; do not copy chain-specific assumptions, activation heights or parameters. PoS chains require additional staking-signature qualification. Numoneta adoption remains conditional on verified revival prerequisites.
+
+Aurzola qualification is necessary for reuse, not sufficient for the other coins' production approval. Each adopter must pass its own compatibility, wallet recovery, consensus, migration and sustained-operation gates. No automatic mainnet activation, blanket security claims or disruption to existing TR1/TR2 work. Independent module research and preparatory work may continue in parallel; the later adoption order among the five other coins is not yet fixed.
+
 ## Release gates
 
 1. Complete QS-001 through QS-009, including primary cryptanalytic evidence, provider and algorithm decision, pinned dependencies, known-answer tests, interoperability, adversarial tests, reproducible performance and independent review.
