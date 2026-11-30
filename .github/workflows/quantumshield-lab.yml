@@ -1,0 +1,40 @@
+name: QuantumShield laboratory smoke tests
+on:
+  push:
+    branches: [research/ml-kem-security-review]
+  pull_request:
+    branches: [main, research/ml-kem-security-review]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        build_type: [Debug, Release]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
+      - run: cmake --build build --parallel 2
+      - run: ctest --test-dir build --output-on-failure
+  openssl-lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    container: debian:13
+    steps:
+      - name: Install laboratory build tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates cmake g++ make libssl-dev openssl
+          openssl version -a
+          dpkg-query -W libssl-dev
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: cmake -S lab -B build-lab -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build-lab --parallel 2
+      - run: ctest --test-dir build-lab --output-on-failure
