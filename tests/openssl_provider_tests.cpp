@@ -16,8 +16,18 @@ void run(Algorithm a, const char* name, std::size_t key_size, std::size_t sig_si
     require(provider.supports(a), "required algorithm absent");
     using Key = std::unique_ptr<EVP_PKEY, decltype(&EVP_PKEY_free)>;
     using Md = std::unique_ptr<EVP_MD_CTX, decltype(&EVP_MD_CTX_free)>;
-    Key key(EVP_PKEY_Q_keygen(nullptr, "provider=default", name), EVP_PKEY_free);
-    Key wrong(EVP_PKEY_Q_keygen(nullptr, "provider=default", name), EVP_PKEY_free);
+    using Ctx = std::unique_ptr<EVP_PKEY_CTX, decltype(&EVP_PKEY_CTX_free)>;
+    auto generate = [&]() {
+        Ctx ctx(EVP_PKEY_CTX_new_from_name(nullptr, name, "provider=default"), EVP_PKEY_CTX_free);
+        require(bool(ctx) && EVP_PKEY_keygen_init(ctx.get()) == 1, "keygen init");
+        EVP_PKEY* raw = nullptr;
+        const int rc = EVP_PKEY_generate(ctx.get(), &raw);
+        Key result(raw, EVP_PKEY_free);
+        require(rc == 1 && bool(result), "keygen");
+        return result;
+    };
+    Key key = generate();
+    Key wrong = generate();
     require(bool(key) && bool(wrong), "key generation");
     std::vector<std::uint8_t> pk(key_size), other(key_size), signature(sig_size), msg{1,2,3,4};
     std::size_t n = 0;
